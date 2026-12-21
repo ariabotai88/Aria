@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Aria Aurum – Bot DCA ngâm lệnh MT5 | Kết quả trực tiếp</title>
-<meta name="description" content="Aria Aurum: bot giao dịch tự động trên MetaTrader 5 theo chiến lược DCA ngâm lệnh. Kết quả đọc trực tiếp từ tài khoản thật.">
+<title>Aria Aurum – Bot giao dịch tự động MT5 | Kết quả trực tiếp</title>
+<meta name="description" content="Aria Aurum: bot giao dịch tự động trên MetaTrader 5. Kết quả đọc trực tiếp từ tài khoản thật.">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#efe9db;--cd:#f6f1e5;--cd2:#faf6ec;--edge:#d8cfba;--ink:#3a3832;--mu:#6a6558;--line:#ddd4bf;--gold:#cfa13a;--gold-d:#8a6416;--acc:#5c6f9a;--teal:#4a8c84;--up:#3b855f;--dn:#b04f4c;
@@ -84,22 +84,6 @@ h3{font:700 17px/1.3 var(--head);margin:0}
 .stat b{display:block;font:700 28px/1.1 var(--head);margin-bottom:3px}
 .stat span{font-size:12.5px;color:var(--mu)}
 
-/* quy trình mỗi lệnh (thật sự là một chuỗi bước) */
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;counter-reset:s}
-.steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;padding:18px}
-.steps li::before{content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 16px var(--head);color:#2b2000;background:radial-gradient(circle at 35% 30%,#f3dc9e,var(--gold) 55%,#b98a22);box-shadow:0 3px 0 var(--gold-d),0 8px 14px rgba(90,70,30,.22)}
-.steps b{display:block;font:700 16px var(--head);margin-bottom:2px}
-.steps span{font-size:13.5px;color:var(--mu)}
-
-/* chức năng theo nhóm */
-.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
-.grp h3{padding-bottom:10px;margin-bottom:6px;border-bottom:1px solid var(--line);color:var(--gold-d)}
-.fl{list-style:none;margin:0;padding:0}
-.fl li{padding:11px 0;border-top:1px solid var(--line)}
-.fl li:first-child{border-top:0}
-.fl b{display:block;font-size:14.5px;margin-bottom:2px}
-.fl span{font-size:13.5px;color:var(--mu)}
-
 /* danh sách lệnh */
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .rows{max-height:380px;overflow:auto;padding:2px 4px 8px 0}
@@ -120,7 +104,7 @@ footer{margin-top:34px;font-size:12.5px;color:var(--mu);max-width:80ch}
 ::-webkit-scrollbar{width:8px}::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
 @media(max-width:900px){.hero{grid-template-columns:1fr}.legend{justify-content:flex-start}}
 @media(max-width:780px){.res,.cols{grid-template-columns:1fr}}
-@media(max-width:560px){#about{grid-template-columns:1fr}#about dt{padding-bottom:0}#about dd{border-top:0;padding-top:2px}.groups{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
+@media(max-width:560px){#about{grid-template-columns:1fr}#about dt{padding-bottom:0}#about dd{border-top:0;padding-top:2px}}
 @media(prefers-reduced-motion:reduce){.pill.live .dot{animation:none}html{scroll-behavior:auto}[data-tilt]{transition:none}}
 </style>
 </head>
@@ -137,13 +121,13 @@ footer{margin-top:34px;font-size:12.5px;color:var(--mu);max-width:80ch}
 
 <div class="hero">
   <div>
-    <h2>Aria Aurum: DCA ngâm lệnh, kiên nhẫn chờ thị trường hồi</h2>
+    <h2>Aria Aurum: bot giao dịch tự động trên MT5</h2>
     <p id="botTag"></p>
     <div class="cta"><a class="btn" id="tgHero" target="_blank" rel="noopener">Nhận tư vấn qua Telegram</a><a class="btn ghost" href="#ketqua">Xem kết quả trực tiếp</a></div>
   </div>
   <div class="stage" id="stage" role="img" aria-label="Mô hình 3D: lõi Aria Aurum màu vàng ở giữa, các mô-đun phân tích quay quanh và nối vào lõi"></div>
   <div class="legend" aria-hidden="true">
-    <span><i style="background:var(--gold)"></i>Lõi Aria Aurum: điều phối DCA và ngâm lệnh</span>
+    <span><i style="background:var(--gold)"></i>Lõi Aria Aurum: điều phối giao dịch</span>
     <span><i style="background:var(--acc)"></i>Các mô-đun phân tích</span>
     <span><i style="background:var(--teal)"></i>Mô-đun mở rộng (tùy chọn)</span>
   </div>
@@ -168,18 +152,6 @@ footer{margin-top:34px;font-size:12.5px;color:var(--mu);max-width:80ch}
 
 <section class="stats num" id="stats" aria-label="Chỉ số hiệu suất"></section>
 
-<section id="hoat-dong">
-  <h2>Aria Aurum vận hành qua bốn bước</h2>
-  <p class="sub" id="flowIntro"></p>
-  <ol class="steps" id="steps"></ol>
-</section>
-
-<section id="chuc-nang">
-  <h2>Chức năng của Aria Aurum</h2>
-  <p class="sub" id="aboutIntro"></p>
-  <div class="groups" id="groups"></div>
-</section>
-
 <section class="cols">
   <div class="slab"><h2>Lệnh đang mở</h2><p class="sub" id="openSub">&nbsp;</p><div class="rows" id="open"></div></div>
   <div class="slab"><h2>Lệnh đã đóng gần đây</h2><p class="sub">Dữ liệu từ MT5 tự động cập nhật</p><div class="rows" id="recent"></div></div>
@@ -201,8 +173,8 @@ footer{margin-top:34px;font-size:12.5px;color:var(--mu);max-width:80ch}
 /* ====== CẤU HÌNH ====== */
 const CONFIG = {
   name: "Aria Aurum",
-  sub: "Bot DCA ngâm lệnh · MT5",
-  tagline: "Aria Aurum là bot giao dịch tự động trên MetaTrader 5 (Exness) cho vàng và Bitcoin, theo chiến lược DCA ngâm lệnh: vào lệnh theo từng nhịp, giữ lệnh chờ thị trường hồi rồi chốt lời. Mọi con số bên dưới đọc trực tiếp từ tài khoản thật.",
+  sub: "Bot giao dịch tự động · MT5",
+  tagline: "Aria Aurum là bot giao dịch tự động trên MetaTrader 5 (Exness) cho vàng và Bitcoin. Mọi con số bên dưới đọc trực tiếp từ tài khoản thật.",
   telegram: "trieutrieu79",
   server: "https://ntfy.sh",             // Máy chủ ntfy
   // MỖI TÀI KHOẢN MỘT TOPIC RIÊNG. Thêm/bớt tài khoản bằng cách thêm/bớt dòng ở đây.
@@ -211,38 +183,16 @@ const CONFIG = {
   accounts: [],                          // (tùy chọn) khai tay thêm tài khoản: {key:"x",label:"Tên",topic:"..."}
   startBalance: 0,      // Vốn ban đầu (USD). Điền số để hiện cả % và USD khi dữ liệu chỉ có một loại. 0 = lấy từ dữ liệu
   refreshSec: 30,       // Trang tự đọc lại dữ liệu mỗi 30 giây
-  staleSec: 3600,       // Quá 60 phút không có dữ liệu mới thì hiện "offline" (phải lớn hơn InpHeartbeatSec của EA)
-  flowIntro: "Chiến lược lặp lại theo chu kỳ: vào lệnh, trung bình giá khi cần, giữ lệnh và chốt lời.",
-  steps: [
-    ["Vào lệnh đầu","Bot mở lệnh đầu tiên khi có điểm vào phù hợp."],
-    ["DCA trung bình giá","Khi giá đi ngược, bot bổ sung lệnh theo từng bước để kéo giá vốn trung bình lại gần giá thị trường."],
-    ["Ngâm lệnh","Bot kiên nhẫn giữ lệnh, không vội cắt, chờ thị trường hồi về."],
-    ["Chốt lời","Đạt mục tiêu lợi nhuận thì đóng cả chuỗi lệnh và bắt đầu chu kỳ mới."]
-  ],
-  aboutIntro: "Ba nhóm chức năng, chạy tự động trong cùng một bot kết nối MT5.",
-  groups: [
-    {t:"Chiến lược DCA", items:[
-      ["Trung bình giá theo bước","Bổ sung lệnh theo từng bước giá đã cài, giúp giá vốn trung bình tốt hơn."],
-      ["Chốt lời theo chuỗi","Đóng cả chuỗi lệnh khi đạt mục tiêu lợi nhuận."]
-    ]},
-    {t:"Ngâm lệnh", items:[
-      ["Giữ lệnh chờ hồi","Lệnh được giữ và theo dõi liên tục cho đến khi thị trường quay lại."]
-    ]},
-    {t:"Vốn và theo dõi", items:[
-      ["Khối lượng theo vốn","Khối lượng giao dịch tính theo số dư, bạn cũng có thể đặt khối lượng ban đầu khi khởi động."],
-      ["Dashboard riêng","Mỗi tài khoản có trang theo dõi và nhật ký lệnh."]
-    ]}
-  ],
+  staleSec: 3600,       // Quá 60 phút không có dữ liệu mới thì coi là ngưng chạy và tự xóa tài khoản (phải lớn hơn InpHeartbeatSec của EA)
   about: [
     ["Nền tảng","MetaTrader 5, sàn Exness"],
     ["Cặp giao dịch","XAUUSD (vàng) và BTC"],
     ["Khung thời gian","Chọn khi chạy bot"],
-    ["Chiến lược","DCA ngâm lệnh: trung bình giá, giữ lệnh chờ hồi, chốt lời theo chuỗi"],
     ["Khối lượng","Theo vốn, có thể nhập khối lượng ban đầu khi khởi động"],
     ["Cách dùng","Nên chạy thử trên tài khoản demo trước khi dùng tiền thật"],
     ["Liên hệ","Telegram @trieutrieu79"]
   ],
-  foot: "Dữ liệu đọc trực tiếp từ tài khoản MetaTrader 5 của bot, trang này chỉ hiển thị và không thực hiện thao tác nào. Chiến lược DCA ngâm lệnh có thể phải giữ lệnh âm trong thời gian dài khi thị trường đi ngược. Kết quả quá khứ không đảm bảo kết quả tương lai; giao dịch có rủi ro mất vốn, chỉ dùng số tiền bạn có thể chấp nhận mất."
+  foot: "Dữ liệu đọc trực tiếp từ tài khoản MetaTrader 5 của bot, trang này chỉ hiển thị và không thực hiện thao tác nào. Kết quả quá khứ không đảm bảo kết quả tương lai; giao dịch có rủi ro mất vốn, chỉ dùng số tiền bạn có thể chấp nhận mất."
 };
 /* ======================== */
 
@@ -258,10 +208,8 @@ const when=ts=>new Date(ts*1000).toLocaleString('vi-VN',{day:'2-digit',month:'2-
 
 document.title=CONFIG.name+' – Bot giao dịch tự động MT5 | Kết quả trực tiếp';
 $('botName').textContent=CONFIG.name; $('botSub').textContent=CONFIG.sub; $('botTag').textContent=CONFIG.tagline;
-$('flowIntro').textContent=CONFIG.flowIntro; $('aboutIntro').textContent=CONFIG.aboutIntro; $('foot').textContent=CONFIG.foot;
+$('foot').textContent=CONFIG.foot;
 ['tgTop','tgHero'].forEach(i=>$(i).href=TG); $('tgBot').href=TG; $('tgBot').textContent='Nhắn Telegram @'+CONFIG.telegram;
-$('steps').innerHTML=CONFIG.steps.map(s=>`<li class="slab" data-tilt><div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div></li>`).join('');
-$('groups').innerHTML=CONFIG.groups.map(g=>`<article class="slab grp" data-tilt><h3>${esc(g.t)}</h3><ul class="fl">${g.items.map(([k,v])=>`<li><b>${esc(k)}</b><span>${esc(v)}</span></li>`).join('')}</ul></article>`).join('');
 $('about').innerHTML=CONFIG.about.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
 
 /* nghiêng 3D theo con trỏ (chỉ chuột, tắt khi người dùng chọn giảm chuyển động) */
@@ -445,7 +393,8 @@ let ACCOUNTS=[...CONFIG.accounts];
 try{const c=JSON.parse(localStorage.getItem('ariaHubList'));if(Array.isArray(c))c.forEach(a=>{if(!ACCOUNTS.some(x=>x.key===a.key))ACCOUNTS.push(a);});}catch(e){}
 let CUR=ACCOUNTS[0]||{key:'',label:'Chưa có tài khoản',topic:''};
 const urlAcc=new URLSearchParams(location.search).get('acc');
-const pickCur=()=>{const f=ACCOUNTS.find(a=>a.key===(CUR&&CUR.key))||ACCOUNTS.find(a=>a.key===urlAcc)||ACCOUNTS[0];if(f)CUR=f;};
+const NONE={key:'',label:'Chưa có tài khoản đang chạy',topic:''};
+const pickCur=()=>{const f=ACCOUNTS.find(a=>a.key===(CUR&&CUR.key))||ACCOUNTS.find(a=>a.key===urlAcc)||ACCOUNTS[0];CUR=f||NONE;};
 pickCur();
 
 /* tự dò tài khoản từ topic chung (mỗi EA tự đăng ký) */
@@ -454,7 +403,8 @@ async function discover(){
   try{
     const r=await fetch(CONFIG.server.replace(/\/$/,'')+'/'+encodeURIComponent(CONFIG.hub)+'/json?poll=1&since=12h',{cache:'no-store'});
     if(!r.ok)throw new Error(r.status);
-    const msgs=(await r.text()).split('\n').filter(Boolean).map(l=>{try{return JSON.parse(l);}catch(_){return null;}}).filter(m=>m&&m.event==='message');
+    const nowS=Date.now()/1000;
+    const msgs=(await r.text()).split('\n').filter(Boolean).map(l=>{try{return JSON.parse(l);}catch(_){return null;}}).filter(m=>m&&m.event==='message'&&(nowS-m.time)<CONFIG.staleSec);   // bỏ heartbeat cũ: EA đã ngưng
     const byTopic={};
     msgs.forEach(m=>{try{const h=JSON.parse(m.message);if(h&&h.hub&&h.topic)byTopic[h.topic+'|'+h.login]=h;}catch(_){}});
     Object.values(byTopic).forEach(h=>{
@@ -463,9 +413,16 @@ async function discover(){
       const i=ACCOUNTS.findIndex(x=>x.key===a.key);
       if(i>=0)ACCOUNTS[i]=a;else ACCOUNTS.push(a);
     });
-    try{localStorage.setItem('ariaHubList',JSON.stringify(ACCOUNTS.filter(a=>a.login)));}catch(e){}
+    saveList();
     pickCur();
   }catch(e){}
+}
+function saveList(){try{localStorage.setItem('ariaHubList',JSON.stringify(ACCOUNTS.filter(a=>a.login)));}catch(e){}}
+/* tài khoản ngưng chạy: xóa khỏi danh sách, trạng thái và bộ nhớ đệm */
+function drop(a){
+  ACCOUNTS=ACCOUNTS.filter(x=>x.key!==a.key);
+  delete STATE[a.key];
+  try{localStorage.removeItem(CK+a.key);}catch(e){}
 }
 
 function renderTabs(){
@@ -483,6 +440,14 @@ $('accs').addEventListener('click',e=>{
 });
 function showCur(){
   renderTabs();
+  if(!ACCOUNTS.length){
+    $('accInfo').textContent='Hiện chưa có tài khoản nào đang chạy.';
+    $('status').className='pill off';$('statusTxt').textContent='Không có tài khoản đang chạy';
+    $('gPct').textContent='–';$('gPct').className='num';$('gUsd').textContent='–';$('gUsd').className='num';
+    $('gDays').textContent='';$('gBal').textContent='';$('chips').innerHTML='';$('stats').innerHTML='';
+    $('openSub').innerHTML='&nbsp;';$('open').innerHTML='<div class="empty">Chưa có tài khoản nào đang chạy.</div>';
+    $('recent').innerHTML='<div class="empty">Chưa có dữ liệu.</div>';curve=[];draw();return;
+  }
   const st=STATE[CUR.key];
   if(st&&st.d)render(st.d,st.live);
   else{$('accInfo').innerHTML=`Đang xem: <b>${esc(CUR.label)}</b>`;$('status').className='pill off';$('statusTxt').textContent='Chưa kết nối được tới bot';curve=[];draw();}
@@ -494,10 +459,11 @@ async function loadOne(a){
     const r=await fetch(feedOf(a),{cache:'no-store'});
     if(!r.ok)throw new Error(r.status);
     const lines=(await r.text()).split('\n').filter(Boolean).map(l=>{try{return JSON.parse(l);}catch(_){return null;}}).filter(m=>m&&m.event==='message');
-    if(!lines.length)throw new Error('empty');
+    if(!lines.length){drop(a);return;}                       // topic trống: bot đã ngưng
     const d=JSON.parse(lines[lines.length-1].message);
+    if((Date.now()/1000-d.updated)>=CONFIG.staleSec){drop(a);return;}   // quá hạn: bot đã ngưng
     try{localStorage.setItem(CK+a.key,JSON.stringify(d));}catch(e){}
-    STATE[a.key]={d,live:(Date.now()/1000-d.updated)<CONFIG.staleSec};
+    STATE[a.key]={d,live:true};
   }catch(e){
     let c=null;try{c=JSON.parse(localStorage.getItem(CK+a.key));}catch(_){}
     STATE[a.key]=c?{d:c,live:false}:(STATE[a.key]||{d:null,live:false});
@@ -506,6 +472,8 @@ async function loadOne(a){
 async function load(){
   await discover();
   await Promise.all(ACCOUNTS.map(loadOne));
+  saveList();
+  pickCur();
   showCur();
 }
 renderTabs();load();setInterval(load,CONFIG.refreshSec*1000);
